@@ -992,7 +992,7 @@
         </div>
         <div class="announcement">HANDCRAFTED WITH LOVE IN VIKHROLI, MUMBAI ✿ CUSTOM CELEBRATION CAKES</div>
         <header class="container nav">
-            <a href="#home" class="logo" aria-label="Maison Miette home">maison miette<span>the cake atelier</span></a>
+            <a href="#home" class="logo" aria-label="Priya Bakes home">maison miette<span>the cake atelier</span></a>
             <nav class="navlinks" id="navlinks">
                 <a href="#collection">Our creations</a><a href="#customize">Customize</a
                 ><a href="#availability">Availability</a><a href="#about">Our story</a>
@@ -1034,31 +1034,28 @@
                     <h2>Little works of <em>edible art.</em></h2>
                     <p>Find your favourite, save a little inspiration, and make it yours.</p>
                 </div>
-                <div class="filter-row">
-                <button class="filter-btn active" data-filter="all">
-                    All Cakes
-                </button>
 
-                <button class="filter-btn" data-filter="Floral">
-                    Floral Cakes
-                </button>
+                <div class="categories">
+                    <button class="chip active" data-filter="All">
+                        All Cakes
+                    </button>
+                    <button class="chip" data-filter="Floral">
+                        Floral Cakes
+                    </button>
+                    <button class="chip" data-filter="Luxury">
+                        Luxury Cakes
+                    </button>
+                    <button class="chip" data-filter="Designer">
+                        Designer Cakes
+                    </button>
+                    <button class="chip" data-filter="Kids">
+                        Kids' Cakes
+                    </button>
+                    <button class="chip" data-filter="Theme">
+                        Theme Cakes
+                    </button>
+                </div>
 
-                <button class="filter-btn" data-filter="Luxury">
-                    Luxury Cakes
-                </button>
-
-                <button class="filter-btn" data-filter="Designer">
-                    Designer Cakes
-                </button>
-
-                <button class="filter-btn" data-filter="Kids">
-                    Kids' Cakes
-                </button>
-
-                <button class="filter-btn" data-filter="Theme">
-                    Theme Cakes
-                </button>
-</div>
                 <div class="gallery" id="gallery"></div>
                 <p>
   Handcrafted with love, personalized for every celebration.
@@ -1293,36 +1290,7 @@
         <button class="float-wa" id="floatWA">◉ &nbsp; Chat on WhatsApp</button>
         <div id="toast" class="toast" role="status"></div>
         <script>
-            const cakes = [
-                { n: "Rosewater Romance", c: "Floral", tag: "Most loved", img: "photo-1578985545062-69928b1d9587" },
-                {
-                    n: "Chocolate Whisper",
-                    c: "Chocolate",
-                    tag: "Chocolate lovers",
-                    img: "photo-1606313564200-e75d5e30476c",
-                },
-                {
-                    n: "Birthday Bloom",
-                    c: "Birthday",
-                    tag: "Birthday favourite",
-                    img: "photo-1464305795204-6f5bbfc7fb81",
-                },
-                {
-                    n: "A Sweet Beginning",
-                    c: "Celebration",
-                    tag: "Special occasion",
-                    img: "photo-1563729784474-d77dbb933a9e",
-                },
-                { n: "Pastel Daydream", c: "Floral", tag: "Soft & dreamy", img: "photo-1588195538326-c5b1e9f80a1b" },
-                {
-                    n: "Classic Celebration",
-                    c: "Birthday",
-                    tag: "Made for you",
-                    img: "photo-1488477181946-6428a0291777",
-                },
-                { n: "Cocoa & Cream", c: "Chocolate", tag: "Rich & lovely", img: "photo-1551024506-0bccd828d307" },
-                { n: "Little Joy", c: "Celebration", tag: "Sweet moments", img: "photo-1499636136210-6f4ee915583e" },
-            ];
+            const cakes = [];
             let selectedCake = "",
                 selectedDay = "",
                 chosenPref = "Eggless",
@@ -1343,6 +1311,11 @@
                     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]
                 );
             function renderGallery(filter = "All") {
+                if (!cakes.length) {
+    document.getElementById("gallery").innerHTML =
+        '<p class="muted">Our cake collection is being updated.</p>';
+    return;
+}
                 document.getElementById("gallery").innerHTML = cakes
                     .filter((x) => filter === "All" || x.c === filter)
                     .map(
